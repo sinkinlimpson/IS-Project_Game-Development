@@ -16,9 +16,9 @@ class_name Room
 var alreadyEntered: bool = false
 
 var doorCoordinates = {
-	"north": Vector2(8, -120),
-	"south": Vector2(8, 136),
-	"east": Vector2(136, 8),
+	"north": Vector2(0, -80),
+	"south": Vector2(0, 96),
+	"east": Vector2(120, 8),
 	"west": Vector2(-120, 8)
 }
 

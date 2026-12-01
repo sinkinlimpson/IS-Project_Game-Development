@@ -27,15 +27,15 @@ func _ready():
 
 func getPlayerRoom() -> Vector2i:
 	return Vector2i(
-		floori(player.global_position.x / roomWidth),
-		floori(player.global_position.y / roomHeight)
+		floori((player.global_position.x + roomWidth / 2.0) / roomWidth),
+		floori((player.global_position.y + 8 + roomHeight / 2.0) / roomHeight)
 	)
 
 
 func getRoomCenter(room: Vector2i) -> Vector2:
 	return Vector2(
-		room.x * roomWidth + roomWidth / 2.0,
-		room.y * roomHeight + roomHeight / 2.0
+		room.x * roomWidth,
+		room.y * roomHeight + 8
 	)
 
 

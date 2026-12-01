@@ -18,7 +18,7 @@ player = NodePath("../Player")
 
 [node name="RoomCamera" parent="." unique_id=2095972043 node_paths=PackedStringArray("player") instance=ExtResource("3_koh7o")]
 position = Vector2(2176, 2176)
-zoom = Vector2(6.2, 6.2)
+zoom = Vector2(6.25, 6.25)
 player = NodePath("../Player")
 transitionDuration = 0.35
 
