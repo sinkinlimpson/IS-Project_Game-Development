@@ -11,6 +11,7 @@ script = ExtResource("1_v6xrn")
 collision = NodePath("CollisionShape2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=414282780]
+visible = false
 scale = Vector2(0.375, 0.12499999)
 texture = ExtResource("1_ba8gm")
 

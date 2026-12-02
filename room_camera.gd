@@ -24,6 +24,8 @@ func _ready():
 	currentRoom = getPlayerRoom()
 	global_position = getRoomCenter(currentRoom)
 
+	print(global_position)
+
 
 func getPlayerRoom() -> Vector2i:
 	return Vector2i(
