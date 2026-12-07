@@ -3,25 +3,17 @@
 [ext_resource type="Texture2D" uid="uid://b7ntv15js6ebj" path="res://icon.svg" id="1_ba8gm"]
 [ext_resource type="Script" uid="uid://b5anuso1xeqd" path="res://door.gd" id="1_v6xrn"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ehluv"]
-size = Vector2(48, 16)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t1rmw"]
+size = Vector2(32, 20)
 
-[node name="Door" type="StaticBody2D" unique_id=1129959908 node_paths=PackedStringArray("collision") groups=["wall"]]
+[node name="Door" type="Area2D" unique_id=1129959908 groups=["door"]]
 script = ExtResource("1_v6xrn")
-collision = NodePath("CollisionShape2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=414282780]
-visible = false
-scale = Vector2(0.375, 0.12499999)
+scale = Vector2(0.5, 0.12499999)
 texture = ExtResource("1_ba8gm")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=415687764]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=735899994]
+shape = SubResource("RectangleShape2D_t1rmw")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1643178319]
-shape = SubResource("RectangleShape2D_ehluv")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1869923563]
-shape = SubResource("RectangleShape2D_ehluv")
-disabled = true
-
-[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

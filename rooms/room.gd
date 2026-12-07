@@ -16,10 +16,10 @@ class_name Room
 var alreadyEntered: bool = false
 
 var doorCoordinates = {
-	"north": Vector2(0, -80),
-	"south": Vector2(0, 96),
-	"east": Vector2(120, 8),
-	"west": Vector2(-120, 8)
+	"north": Vector2(0, -64),
+	"south": Vector2(0, 80),
+	"east": Vector2(104, 8),
+	"west": Vector2(-104, 8)
 }
 
 func _ready():
@@ -36,13 +36,12 @@ func _ready():
 				enemyCount += 1
 
 	if not door:
-		push_error("[Room Debug] ERROR: door.tscn scene is NULL or failed to load!")
 		return
 
 	if hasNorth:
 		spawnDoor("north", doorCoordinates["north"], 0.0)
 	if hasSouth:
-		spawnDoor("south", doorCoordinates["south"], 0.0)
+		spawnDoor("south", doorCoordinates["south"], PI)
 	if hasEast:
 		spawnDoor("east", doorCoordinates["east"], PI/2)
 	if hasWest:
@@ -56,40 +55,25 @@ func spawnEnemies():
 			for c in child.get_children():
 				if c.scene_file_path == "res://enemy_spawner.tscn":
 					c.spawnEnemies()
-	else:
-		print("[Room Debug] No enemies to spawn in this room.")
 
 func spawnDoor(dir_name: String, pos: Vector2, rot: float):
 	var doorInstance = door.instantiate()
 	doorInstance.position = pos
 	doorInstance.rotation = rot
 	add_child(doorInstance)
-	print("  -> Spawned ", dir_name, " door at local pos: ", pos, " (Global: ", doorInstance.global_position, ")")
 
-	if debug_visuals:
-		create_debug_marker(pos)
-
-func create_debug_marker(pos: Vector2):
-	var marker = ColorRect.new()
-	marker.color = Color.RED
-	marker.size = Vector2(8, 8)
-	marker.position = pos - Vector2(4, 4)
+func lockDoors():
+	for child in get_children():
+		if child.is_in_group("door"):
+			child.locked = true
 
 func dealWithEnter():
 	if not alreadyEntered:
+		lockDoors()
 		if hasEnemies:
 			alreadyEntered = true
 			spawnEnemies()
 
-			for child in get_children():
-				if child.scene_file_path == "res://door.tscn":
-					child.collision.disabled = false
-
 func _process(delta):
 	if beenEntered:
 		dealWithEnter()
-	
-	if enemyCount == 0:
-		for child in get_children():
-			if child.scene_file_path == "res://door.tscn":
-				child.collision.disabled = true

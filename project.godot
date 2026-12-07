@@ -28,6 +28,7 @@ window/stretch/aspect="keep_width"
 enemies=""
 player=""
 wall=""
+door=""
 
 [input]
 
