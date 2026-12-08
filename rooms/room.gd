@@ -23,9 +23,6 @@ var doorCoordinates = {
 }
 
 func _ready():
-	print("[Room Debug] Initializing room: ", name)
-	print("  -> Flags | N:", hasNorth, " S:", hasSouth, " E:", hasEast, " W:", hasWest)
-
 	for child in get_children():
 		if child.scene_file_path == "res://enemy_spawner.tscn":
 			hasEnemies = true
@@ -69,10 +66,10 @@ func lockDoors():
 
 func dealWithEnter():
 	if not alreadyEntered:
-		lockDoors()
 		if hasEnemies:
 			alreadyEntered = true
 			spawnEnemies()
+			lockDoors()
 
 func _process(delta):
 	if beenEntered:

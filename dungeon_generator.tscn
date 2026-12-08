@@ -1,9 +1,7 @@
 [gd_scene format=3 uid="uid://oqdhvy5j2cl"]
 
 [ext_resource type="Script" uid="uid://bh71jpvuovwhf" path="res://dungeon_generator.gd" id="1_667dc"]
-[ext_resource type="PackedScene" uid="uid://b3jq7h20uhwmt" path="res://rooms/rooms_nsew/room_1.tscn" id="2_noacq"]
 
 [node name="Dungeon Generator" type="Node2D" unique_id=366812947]
 script = ExtResource("1_667dc")
-rooms = Array[PackedScene]([ExtResource("2_noacq")])
 maxRooms = 20

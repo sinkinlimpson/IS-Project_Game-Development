@@ -20,7 +20,7 @@ player = NodePath("../Player")
 position = Vector2(2176, 2176)
 zoom = Vector2(6.25, 6.25)
 player = NodePath("../Player")
-transitionDuration = 0.35
+transitionDuration = 0.38
 
 [node name="DebugCamera" type="Camera2D" parent="." unique_id=1659221744]
 position = Vector2(2176, 2176)

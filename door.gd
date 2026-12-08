@@ -9,22 +9,21 @@ func _process(delta):
 func _on_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("player"):
 		return
-	else:
-		print("hi")
+
 	var target = findClosestDoor()
 
 	var bx = 0
 	var by = 0
 
-	match body.FACING:
+	match body.lookDirection:
 		"up":
-			by = -200
+			by = -20
 		"down":
-			by = 200
+			by = 20
 		"left":
-			bx = -200
+			bx = -20
 		"right":
-			bx = 200
+			bx = 20
 
 	if target:
 		body.global_position = target.global_position + Vector2(bx, by)

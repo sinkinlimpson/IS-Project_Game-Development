@@ -42,6 +42,8 @@ func generate():
 func _ready():
 	startRoom = load("res://rooms/room_start.tscn")
 
+	loadRooms("res://rooms")
+
 	generate()
 
 func loadRooms(path: String):
@@ -59,8 +61,10 @@ func loadRooms(path: String):
 	var files = DirAccess.get_files_at(path)
 
 	for fileName in files:
-		if fileName.ends_with(".tscn") and fileName != "room_start.tscn" and fileName != "room_1.tscn":
-			var scenePath = path.path_join(fileName)
+		var cleanName = fileName.trim_suffix(".remap")
+
+		if cleanName.ends_with(".tscn") and cleanName != "room_start.tscn":
+			var scenePath = path.path_join(cleanName)
 			var scene = load(scenePath)
 			if scene is PackedScene:
 				rooms.append(scene)
