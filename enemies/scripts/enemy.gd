@@ -44,8 +44,6 @@ func _physics_process(delta):
 	knockbackVelocity = knockbackVelocity.move_toward(Vector2.ZERO, defense.knockbackFriction * delta)
 
 func takeDamage(amount, fromDirection: Vector2):
-	state = STATES.FLEE
-
 	if !invincible:
 		health -= amount
 		flicker(4)

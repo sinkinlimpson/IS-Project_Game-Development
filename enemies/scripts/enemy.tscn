@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://c5phsoaq3oxtf"]
 
 [ext_resource type="Script" uid="uid://6awod8noual0" path="res://enemies/scripts/enemy.gd" id="1_4gyqm"]
-[ext_resource type="Script" uid="uid://cr4aulekahpyt" path="res://enemies/scripts/behaviors/attack/enemy_contact.gd" id="3_23eir"]
+[ext_resource type="Script" uid="uid://o0gw72s24snl" path="res://enemies/scripts/behaviors/attack/enemy_attack.gd" id="3_23eir"]
 [ext_resource type="Texture2D" uid="uid://bit71yc4ek4jr" path="res://max.JPG" id="3_otbh3"]
-[ext_resource type="Script" uid="uid://c2rusdcjfitg2" path="res://enemies/scripts/behaviors/movement/enemy_chase.gd" id="4_o7dcj"]
-[ext_resource type="Script" uid="uid://bxp5qiw82hc4m" path="res://enemies/scripts/behaviors/defense/enemy_flee.gd" id="5_23eir"]
+[ext_resource type="Script" uid="uid://cd4s4a7t384oe" path="res://enemies/scripts/behaviors/movement/enemy_movement.gd" id="4_2cxte"]
+[ext_resource type="Script" uid="uid://0tv5efm0vy3f" path="res://enemies/scripts/behaviors/defense/enemy_defense.gd" id="5_23eir"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_64df0"]
 size = Vector2(18, 18)
@@ -15,6 +15,7 @@ height = 16.0
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1274796762 groups=["enemies"]]
 motion_mode = 1
+slide_on_ceiling = false
 script = ExtResource("1_4gyqm")
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=367308213]
@@ -34,18 +35,11 @@ shape = SubResource("CapsuleShape2D_ehluv")
 [node name="Muzzle" type="Marker2D" parent="." unique_id=1178013927]
 position = Vector2(0, 4)
 
-[node name="ShootTimer" type="Timer" parent="." unique_id=1115666038]
-wait_time = 2.0
-
-[node name="Attack" type="Node2D" parent="." unique_id=1676858682 node_paths=PackedStringArray("hitbox")]
+[node name="Attack" type="Node2D" parent="." unique_id=1676858682]
 script = ExtResource("3_23eir")
-hitbox = NodePath("../Hitbox")
 
 [node name="Movement" type="Node2D" parent="." unique_id=1428788459]
-script = ExtResource("4_o7dcj")
-chaseSpeed = 35.0
+script = ExtResource("4_2cxte")
 
 [node name="Defense" type="Node2D" parent="." unique_id=1590286839]
 script = ExtResource("5_23eir")
-
-[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]
