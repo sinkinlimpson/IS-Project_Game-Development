@@ -12,9 +12,6 @@ var cooldownTimer: float = 0.0
 func _process(delta):
 	updateAttack(enemy, player, delta)
 
-	if cooldownTimer > 0.0:
-		cooldownTimer -= delta
-
 func updateAttack(enemy: CharacterBody2D, player: Node2D, delta: float) -> void:
 	if cooldownTimer > 0.0:
 		cooldownTimer -= delta

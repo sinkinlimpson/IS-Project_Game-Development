@@ -40,7 +40,7 @@ func handleWander(delta):
 
 	checkChargeTrigger()
 
-	return super.getVelocity(get_parent(), get_tree().get_first_node_in_group("player"), delta)
+	return super.getVelocity(enemy, player, delta)
 
 func handleWindup(delta):
 	stateTimer -= delta
