@@ -16,6 +16,6 @@ func shootBullet(enemy: CharacterBody2D, player: Node2D):
 	var direction = (player.global_position - enemy.global_position).normalized()
 
 	var bullet = bulletScene.instantiate()
-	bullet.position = muzzle.global_position
+	bullet.global_position = muzzle.global_position
 	bullet.direction = direction
 	get_tree().root.add_child(bullet)

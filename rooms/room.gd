@@ -53,6 +53,11 @@ func spawnEnemies():
 				if c.scene_file_path == "res://enemy_spawner.tscn":
 					c.spawnEnemies()
 
+func enemyDied():
+	enemyCount -= 1
+	if enemyCount <= 0:
+		unlockDoors()
+
 func spawnDoor(dir_name: String, pos: Vector2, rot: float):
 	var doorInstance = door.instantiate()
 	doorInstance.position = pos
@@ -63,6 +68,11 @@ func lockDoors():
 	for child in get_children():
 		if child.is_in_group("door"):
 			child.locked = true
+
+func unlockDoors():
+	for child in get_children():
+		if child.is_in_group("door"):
+			child.locked = false
 
 func dealWithEnter():
 	if not alreadyEntered:

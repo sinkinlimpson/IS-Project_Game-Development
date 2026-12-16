@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dhtm3onggmbrn" path="res://rooms/room.gd" id="1_uwv0n"]
 [ext_resource type="Texture2D" uid="uid://ql776uyfpy8j" path="res://dungeon_tiles_new.png" id="2_88d3r"]
-[ext_resource type="PackedScene" uid="uid://c5phsoaq3oxtf" path="res://enemies/scripts/enemy.tscn" id="3_it0eu"]
+[ext_resource type="PackedScene" uid="uid://bqk3mt8awb5id" path="res://enemies/slime.tscn" id="3_it0eu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hoim6"]
 texture = ExtResource("2_88d3r")
