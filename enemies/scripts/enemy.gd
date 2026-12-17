@@ -9,7 +9,8 @@ class_name Enemy
 @onready var movement = $Movement
 @onready var attack = $Attack
 @onready var defense = $Defense
-@onready var hitbox: Area2D = $Hitbox
+@onready var hitbox = $Hitbox
+@onready var anim = $AnimationPlayer
 
 @onready var player = get_tree().get_first_node_in_group("player")
 @onready var enemy = self
@@ -40,6 +41,7 @@ func _physics_process(delta):
 	velocity += knockbackVelocity
 
 	move_and_slide()
+	handleAnim()
 
 	knockbackVelocity = knockbackVelocity.move_toward(Vector2.ZERO, defense.knockbackFriction * delta)
 
@@ -70,3 +72,19 @@ func die():
 	if get_parent() is Room:
 		get_parent().enemyDied()
 	queue_free()
+
+func handleAnim():
+	var animToPlay = ""
+
+	if anim == null:
+		return
+
+	if state == STATES.BEHAVIOR:
+		animToPlay = movement.getAnim(velocity)
+	elif state == STATES.FLEE:
+		animToPlay = defense.getAnim(self, player)
+	elif state == STATES.DIE:
+		animToPlay = "die"
+
+	if anim.current_animation != animToPlay:
+		anim.play(animToPlay)

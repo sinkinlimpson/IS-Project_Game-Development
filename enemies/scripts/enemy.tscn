@@ -43,3 +43,5 @@ script = ExtResource("4_2cxte")
 
 [node name="Defense" type="Node2D" parent="." unique_id=1590286839]
 script = ExtResource("5_23eir")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=528940753]

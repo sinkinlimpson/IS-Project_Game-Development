@@ -24,7 +24,7 @@ func getVelocity(enemy: CharacterBody2D, player: Node2D, delta: float) -> Vector
 	if player == null and distance <= detectionRange:
 		return Vector2.ZERO
 	
-	var direction = (player.global_position - enemy.global_position).normalized()
+	direction = (player.global_position - enemy.global_position).normalized()
 
 	if pause:
 		pauseTimer -= delta
