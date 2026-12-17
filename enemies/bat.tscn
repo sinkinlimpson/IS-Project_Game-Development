@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cl3lxsgp4lcpm"]
+
+[ext_resource type="PackedScene" uid="uid://c5phsoaq3oxtf" path="res://enemies/enemy.tscn" id="1_mtn0m"]
+[ext_resource type="Texture2D" uid="uid://47pbr4m52n6" path="res://sprites/enemies/bat.png" id="2_tc28o"]
+[ext_resource type="Script" uid="uid://cr4aulekahpyt" path="res://enemies/scripts/behaviors/attack/enemy_contact.gd" id="3_5of3o"]
+[ext_resource type="Script" uid="uid://3jv6nl2qkj41" path="res://enemies/scripts/behaviors/movement/enemy_wander.gd" id="3_tc28o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mtn0m"]
+size = Vector2(18, 12)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tc28o"]
+radius = 5.0
+height = 16.0
+
+[node name="Enemy" unique_id=1274796762 instance=ExtResource("1_mtn0m")]
+
+[node name="CollisionShape2D" parent="Hitbox" parent_id_path=PackedInt32Array(367308213) index="0" unique_id=316099013]
+shape = SubResource("RectangleShape2D_mtn0m")
+
+[node name="Sprite2D" parent="." index="1" unique_id=1121289006]
+scale = Vector2(1, 1)
+texture = ExtResource("2_tc28o")
+
+[node name="Hurtbox" parent="." index="2" unique_id=1126840137]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_tc28o")
+
+[node name="Attack" parent="." index="4" unique_id=1676858682 node_paths=PackedStringArray("hitbox")]
+script = ExtResource("3_5of3o")
+contactDamage = 1
+hitbox = NodePath("../Hitbox")
+attackCooldown = 0.0
+
+[node name="Movement" parent="." index="5" unique_id=1428788459]
+script = ExtResource("3_tc28o")
+wanderSpeed = 80.0
+wanderTimeMin = 1.0
+wanderTimeMax = 2.0
+chaseChance = 0.4
+idleChance = 0.0

@@ -26,7 +26,7 @@ func pickWanderDirection(enemy: CharacterBody2D, player: Node2D) -> void:
 
 	elif player != null and roll < idleChance + chaseChance \
 	and enemy.global_position.distance_to(player.global_position) <= detectionRange:
-		var direction = (player.global_position - enemy.global_position).normalized()
+		direction = (player.global_position - enemy.global_position).normalized()
 		direction = snapDirection(direction)
 
 	elif fourDirection:

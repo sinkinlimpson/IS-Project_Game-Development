@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dhtm3onggmbrn" path="res://rooms/room.gd" id="1_uwv0n"]
 [ext_resource type="Texture2D" uid="uid://ql776uyfpy8j" path="res://dungeon_tiles_new.png" id="2_88d3r"]
-[ext_resource type="PackedScene" uid="uid://bqk3mt8awb5id" path="res://enemies/slime.tscn" id="3_it0eu"]
+[ext_resource type="PackedScene" uid="uid://cl3lxsgp4lcpm" path="res://enemies/bat.tscn" id="3_it0eu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hoim6"]
 texture = ExtResource("2_88d3r")
@@ -160,4 +160,7 @@ tile_map_data = PackedByteArray("AAD5//j/AAABAAAAAAD6//j/AAACAAAAAAD7//j/AAADAAA
 tile_set = SubResource("TileSet_lsrmp")
 
 [node name="Enemy" parent="." unique_id=1274796762 instance=ExtResource("3_it0eu")]
-position = Vector2(-56, -32)
+position = Vector2(-72, -32)
+
+[node name="Enemy2" parent="." unique_id=458086124 instance=ExtResource("3_it0eu")]
+position = Vector2(72, 48)

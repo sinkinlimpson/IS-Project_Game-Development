@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bqk3mt8awb5id"]
 
-[ext_resource type="PackedScene" uid="uid://c5phsoaq3oxtf" path="res://enemies/scripts/enemy.tscn" id="1_5jc4t"]
+[ext_resource type="PackedScene" uid="uid://c5phsoaq3oxtf" path="res://enemies/enemy.tscn" id="1_5jc4t"]
 [ext_resource type="Texture2D" uid="uid://8dhltjuptbrr" path="res://sprites/enemies/slime.png" id="2_4l1t8"]
 [ext_resource type="Script" uid="uid://cr4aulekahpyt" path="res://enemies/scripts/behaviors/attack/enemy_contact.gd" id="3_ppcr1"]
 [ext_resource type="Script" uid="uid://c2rusdcjfitg2" path="res://enemies/scripts/behaviors/movement/enemy_chase.gd" id="4_jayke"]

@@ -9,7 +9,7 @@ class_name EnemyAttack
 
 var cooldownTimer: float = 0.0
 
-func _process(delta):
+func _physics_process(delta):
 	updateAttack(enemy, player, delta)
 
 func updateAttack(enemy: CharacterBody2D, player: Node2D, delta: float) -> void:
